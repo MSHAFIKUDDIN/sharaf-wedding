@@ -97,7 +97,7 @@ window.WeddingApp.config = {
 
   /* Place your Nasheed audio at assets/audio/weddingg.mp3 */
   audio: {
-    src: 'assets/audio/weddingg.mp3',
+    src: 'wedding.mp3',
     targetVolume: 0.65,
     fadeInMs: 400,
   },
