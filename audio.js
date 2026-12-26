@@ -60,7 +60,7 @@ window.WeddingApp.audio = (function () {
   const opts = options || {};
 
   const cfg = window.WeddingApp.config?.audio || {
-    src: './wedding.mp3',
+    src: './weddingg.mp3',
     targetVolume: 0.7
   };
 
@@ -80,7 +80,7 @@ window.WeddingApp.audio = (function () {
     .catch((error) => {
       console.error('Audio playback failed:', error);
       updateUI(false);
-      showToast('Unable to play music. Check wedding.mp3 file.');
+      showToast('Unable to play music. Check weddingg.mp3 file.');
       return false;
     });
 }
