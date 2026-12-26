@@ -57,31 +57,33 @@ window.WeddingApp.audio = (function () {
   }
 
   function play(options) {
-    const opts = options || {};
-    const cfg = window.WeddingApp.config.audio;
-    if (!audioEl) return Promise.resolve(false);
+  const opts = options || {};
 
-    if (!audioEl.getAttribute('src') && !audioEl.querySelector('source')) {
-      audioEl.setAttribute('src', cfg.src);
-    }
+  const cfg = window.WeddingApp.config?.audio || {
+    src: './wedding.mp3',
+    targetVolume: 0.7
+  };
 
-    audioEl.volume = cfg.targetVolume;
+  if (!audioEl) return Promise.resolve(false);
 
-    return audioEl
-      .play()
-      .then(() => {
-        updateUI(true);
-        return true;
-      })
-      .catch(() => {
-        updateUI(false);
-        if (!missingFileNotified) {
-          missingFileNotified = true;
-          showToast('Tap the music icon in the corner to play Nasheed');
-        }
-        return false;
-      });
+  if (!audioEl.getAttribute('src') && !audioEl.querySelector('source')) {
+    audioEl.setAttribute('src', cfg.src);
   }
+
+  audioEl.volume = cfg.targetVolume;
+
+  return audioEl.play()
+    .then(() => {
+      updateUI(true);
+      return true;
+    })
+    .catch((error) => {
+      console.error('Audio playback failed:', error);
+      updateUI(false);
+      showToast('Unable to play music. Check wedding.mp3 file.');
+      return false;
+    });
+}
 
   function pause() {
     window.clearInterval(fadeTimer);
