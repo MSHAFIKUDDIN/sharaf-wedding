@@ -329,7 +329,8 @@ button:focus-visible {
     #06241b 60%,
     #02110c 100%
   );
-  transition: opacity 0.55s ease, visibility 0s linear 0.55s;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 1.15s;
 }
 
 .splash-preloader.is-hidden {
@@ -341,7 +342,7 @@ button:focus-visible {
 .splash-preloader__inner {
   text-align: center;
   padding: 1.5rem;
-  animation: fadeInUp 0.45s var(--ease-silk) both;
+  animation: fadeInUp 0.75s var(--ease-silk) both;
 }
 
 .splash-preloader__crescent {
@@ -3534,7 +3535,7 @@ body.is-stage-active .slide-progress-nav {
             <canvas id="invite-qr-canvas" aria-label="QR Code for wedding invitation"></canvas>
           </div>
           <p class="qr-share-box__hint">
-            Scan with any phone camera or download for WhatsApp Status &amp; print cards
+            Scan with any phone camera to view the full Nikah &amp; Wedding invitation text directly
           </p>
           <button type="button" id="qr-download-btn" class="qr-download-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -4260,7 +4261,7 @@ window.WeddingApp.opening = (function () {
 
     window.setTimeout(() => {
       preloader.classList.add('is-hidden');
-    }, 380);
+    }, 1500);
   }
 
   function initSlideProgressNav() {
@@ -4889,13 +4890,15 @@ window.WeddingApp.qr = (function () {
       8: [194, 24, 2, [6, 24, 42]],
       9: [232, 30, 2, [6, 26, 46]],
       10: [274, 18, 4, [6, 28, 50]],
+      11: [324, 20, 4, [6, 30, 54]],
+      12: [370, 24, 4, [6, 32, 58]],
     };
 
     function encode(text) {
       const bytes = Array.from(new TextEncoder().encode(text));
       let ver = 1;
-      while (ver <= 10 && bytes.length + 3 > VERSIONS[ver][0]) ver++;
-      if (ver > 10) ver = 10;
+      while (ver <= 12 && bytes.length + 3 > VERSIONS[ver][0]) ver++;
+      if (ver > 12) ver = 12;
 
       const [dataCap, ecPerBlock, blocks, align] = VERSIONS[ver];
       const size = ver * 4 + 17;
@@ -5137,7 +5140,7 @@ window.WeddingApp.qr = (function () {
 
     ctx.fillStyle = '#faf5e8';
     ctx.font = '600 18px Cinzel, Georgia, serif';
-    ctx.fillText('SCAN TO OPEN INVITATION', w / 2, 660);
+    ctx.fillText('SCAN FOR INVITATION', w / 2, 660);
 
     ctx.fillStyle = 'rgba(246, 228, 170, 0.85)';
     ctx.font = '17px Georgia, serif';
@@ -5161,12 +5164,22 @@ window.WeddingApp.qr = (function () {
     const canvas = document.getElementById('invite-qr-canvas');
     if (!canvas) return;
 
-    const url =
-      window.location.protocol === 'file:'
-        ? 'https://hassan-suhila-wedding.vercel.app'
-        : window.location.href.split('#')[0];
+    // Encode the full Wedding & Nikah invitation directly inside the QR code
+    const invitationText = [
+      'NIKAH & WEDDING INVITATION',
+      'Hassan Sharafuddin (S/o Mr. Thajuddin & Mrs. Shareefa)',
+      '& Suhila Banu (D/o Mr. Abdul Khader & Mrs. Sahida Banu)',
+      '',
+      'Nikah: Fri, 20 Aug 2027 | 4:30 PM',
+      '18 Rabi al-Awwal 1449 AH',
+      'Badriya Juma Masjid, Derlakatte',
+      '',
+      'Wedding Ceremony: Sun, 22 Aug 2027 | 12:00 PM',
+      '20 Rabi al-Awwal 1449 AH',
+      'Unity Hall, Kallapu, Mangalore',
+    ].join('\n');
 
-    drawQR(canvas, url);
+    drawQR(canvas, invitationText);
 
     const dlBtn = document.getElementById('qr-download-btn');
     if (dlBtn) {
@@ -5216,6 +5229,8 @@ document.addEventListener('DOMContentLoaded', function () {
     </script>
   </body>
 </html>
+
+
 
 
 
